@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Agentic AI Debugger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"></div>
+                <span>NEXUS</span>
+            </div>
+            <nav>
+                <button class="nav-item active" data-view="debug">
+                    <span class="icon">⚡</span> Agent Debugger
+                </button>
+                <button class="nav-item" data-view="history">
+                    <span class="icon">📜</span> History
+                </button>
+                <button class="nav-item" data-view="config">
+                    <span class="icon">⚙️</span> Configuration
+                </button>
+            </nav>
+            <div class="status-panel">
+                <div class="status-row">
+                    <span>Status</span>
+                    <span class="status-indicator online">Online</span>
+                </div>
+                <div class="status-row">
+                    <span>Model</span>
+                    <span class="highlight">Gemini Pro 1.5</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Agentic Debugger</h1>
+                <p>Autonomous Error Analysis & Resolution System</p>
+            </header>
+
+            <div class="workspace">
+                <div class="input-section">
+                    <div class="panel-header">
+                        <h2>Input Context</h2>
+                        <div class="presets">
+                            <button onclick="loadPreset('python')">Python IndexError</button>
+                            <button onclick="loadPreset('react')">React Hook Error</button>
+                            <button onclick="loadPreset('sql')">SQL Injection</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-container">
+                        <label>Source Code</label>
+                        <textarea id="code-input" spellcheck="false"
+                            placeholder="// Paste your code here..."></textarea>
+                    </div>
+
+                    <div class="editor-container error-box">
+                        <label>Error Log / Traceback</label>
+                        <textarea id="error-input" spellcheck="false" placeholder=">> Paste error output..."></textarea>
+                    </div>
+
+                    <button id="start-agent-btn" class="btn-primary">
+                        <span class="btn-text">Initiate Sequence</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+
+                <div class="output-section">
+                    <div class="panel-header">
+                        <h2>Agent Interaction Loop</h2>
+                        <span id="loop-counter" class="badge hidden">Iteration 1/5</span>
+                    </div>
+
+                    <div class="agent-terminal" id="terminal">
+                        <div class="terminal-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="terminal-title">nexus_core.log</span>
+                        </div>
+                        <div class="terminal-content" id="terminal-content">
+                            <div class="line dim">System initialized. Waiting for input...</div>
+                        </div>
+                    </div>
+
+                    <div class="process-visualization">
+                        <div class="step" id="step-analyze">
+                            <div class="step-icon">🔍</div>
+                            <div class="step-label">Analysis</div>
+                        </div>
+                        <div class="connector"></div>
+                        <div class="step" id="step-research">
+                            <div class="step-icon">🌐</div>
+                            <div class="step-label">Research</div>
+                        </div>
+                        <div class="connector"></div>
+                        <div class="step" id="step-fix">
+                            <div class="step-icon">🛠️</div>
+                            <div class="step-label">Generate</div>
+                        </div>
+                        <div class="connector"></div>
+                        <div class="step" id="step-test">
+                            <div class="step-icon">🧪</div>
+                            <div class="step-label">Validate</div>
+                        </div>
+                    </div>
+
+                    <div id="solution-panel" class="solution-panel hidden">
+                        <h3>Proposed Solution <span class="confidence-badge">98% Confidence</span></h3>
+                        <div class="solution-diff" id="solution-code"></div>
+                        <button class="btn-secondary" onclick="reset()">Reset System</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
